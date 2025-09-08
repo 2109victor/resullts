@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cambridge Institute of Technology - Results 2025</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      text-align: center;
+      padding: 40px;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin: auto;
+    }
+    h1 {
+      color: #003366;
+    }
+    input {
+      padding: 10px;
+      width: 70%;
+      margin: 15px 0;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+    }
+    button {
+      padding: 10px 20px;
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 25px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cambridge Institute of Technology</h1>
+    <h3>Semester Results Portal 2025</h3>
+    <input type="text" id="studentName" placeholder="Enter your name">
+    <input type="text" id="studentUSN" placeholder="Enter your USN">
+    <input type="date" id="dob"><br>
+    
+    <br>
+    <button onclick="showResult()">Check Result</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+function showResult() {
+      let name = document.getElementById("studentName").value;
+      let usn = document.getElementById("studentUSN").value;
+      let dob = document.getElementById("dob").value;
+
+      if (!name || !usn || !dob) {
+        alert("Please enter all fields!");
+        return;
+      }
+      
+      const results = [
+        "You got fooled "
+      ];
+
+      let randomResult = results[Math.floor(Math.random() * results.length)];
+      document.getElementById("result").innerHTML =
+        `<p>Student: <b>${name}</b></p><p>${randomResult}</p>`;
+    }
+  </script>
+</body>
+</html>
